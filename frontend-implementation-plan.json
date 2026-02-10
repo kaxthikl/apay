@@ -1,0 +1,65 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "APAY (ICP Motoko + React) frontend completion and quote ID wiring",
+  "requirements": [
+    {
+      "id": "REQ-7",
+      "summary": "Ensure the React frontend is fully runnable/exportable in the ICP workspace and supports creating, listing, and viewing/editing quotes via the backend actor methods.",
+      "acceptanceCriteria": [
+        "Project builds and runs as an Internet Computer app with the existing React frontend and Motoko backend.",
+        "All required files for running the app in this environment are present in the workspace (no missing referenced imports/assets).",
+        "Frontend can create a quote, list quotes, and open an existing quote for viewing/editing using the backend actor methods.",
+        "App is in a state where the platform can produce an exportable repository artifact (ZIP/Git push)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/apay-logo.dim_512x256.png",
+          "operation": "create",
+          "description": "Add the generated APAY wordmark logo asset to the frontend public folder at the exact path used by the UI (source asset: frontend/public/assets/generated/apay-logo.dim_512x256.png)."
+        },
+        {
+          "path": "frontend/public/assets/generated/apay-hero.dim_1600x600.png",
+          "operation": "create",
+          "description": "Add the generated hero banner asset to the frontend public folder at the exact path used by the UI (source asset: frontend/public/assets/generated/apay-hero.dim_1600x600.png)."
+        },
+        {
+          "path": "frontend/src/pages/QuoteWorkflowPage.tsx",
+          "operation": "modify",
+          "description": "Harden the quote workflow for a fully runnable app: reset form state when switching to a new quote (selectedQuoteId becomes null), keep user-facing text in English, and ensure the page reliably loads an existing quote via useQuotes(getQuoteById) and saves via useSaveQuote(createQuote). Use existing shadcn-ui components already imported for form layout and feedback; Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useSaveQuote.ts",
+          "operation": "modify",
+          "description": "Ensure save behavior supports the required workflow: after createQuote succeeds, invalidate the quotes list and also invalidate/refetch any currently viewed quote query as appropriate so returning to the list shows the new/updated saved data. Keep using React Query from the existing core-infrastructure/template setup; Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/apay/Header.tsx",
+          "operation": "modify",
+          "description": "Verify the header consistently references the bundled generated logo at the public asset path and that navigation actions (workflow/list/new quote) keep the app usable end-to-end. Keep using existing shadcn-ui Button styles; Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Use stable quote identifiers end-to-end in the quote list so selecting a quote loads the correct quote by ID rather than UI index.",
+      "acceptanceCriteria": [
+        "The backend provides a way for the frontend to obtain the persistent quoteId associated with each quote returned in the list view.",
+        "QuoteListPage uses the backend-provided quoteId when calling onViewQuote, rather than using the array index.",
+        "Clicking “View” for any listed quote reliably opens the correct saved quote, even after creating additional quotes or reordering the list."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/QuoteListPage.tsx",
+          "operation": "modify",
+          "description": "Update the list rendering to use the backend-provided stable identifier: use quote.id for TableRow keying and call onViewQuote(quote.id) (remove BigInt(index) usage). Keep UI components from shadcn-ui as-is; Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useQuotes.ts",
+          "operation": "modify",
+          "description": "Ensure the list/query usage aligns with stable identifiers: keep listQuotes results as Quote[] (including id) and ensure the single-quote query key and fetch are driven by the selected quoteId (quote.id) so cached data maps correctly across navigation. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

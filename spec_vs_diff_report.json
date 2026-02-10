@@ -1,0 +1,48 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-09T16:28:38.152Z",
+  "summary": "REQ-9 appears implemented end-to-end by adding a stable quote identifier on the backend and using that identifier (not a UI index) in the frontend list view. REQ-8 stable persistence across upgrades is not evidenced: backend storage is still in-memory (non-stable) despite adding a migration module. The required image assets are not evidenced in the diff.",
+  "missing_requirements": [
+    {
+      "id": "REQ-8",
+      "requirement": "Persist quotes in canister stable state in backend/main.mo so saved quotes survive canister upgrades; store both quotes and the quote ID counter in stable variables (or equivalent stable structure).",
+      "reason": "The diff shows quote storage as an in-memory Map and the counter as a non-stable var; there is no stable variable/structure shown for either quotes or nextQuoteId, so upgrade persistence is not implemented as requested.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "requirement": "Provide the required generated static brand images: apay-logo.dim_512x256.png and apay-hero.dim_1600x600.png.",
+      "reason": "No new/modified files in the diff indicate these images were added to the workspace (e.g., under frontend/public/assets/generated).",
+      "evidence": []
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Added a backend migration module and wired it into the actor upgrade mechanism even though stable state persistence is not shown.",
+      "reason": "REQ-8 allows adding backend/migration.mo only if required by an existing-state upgrade policy. The diff adds backend/migration.mo and uses `(with migration = Migration.run)` in main.mo, but does not show stable state declarations that would necessitate/enable this migration.",
+      "evidence": [
+        "backend/migration.mo",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Introduced a getReferenceLists() backend method returning dummy data.",
+      "reason": "BuildRequest requirements focus on runnable IC app, stable quote persistence, and quote selection by stable ID; no requirement requests a reference-list endpoint or dummy data.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/hooks/useSaveQuote.ts",
+    "frontend/src/pages/QuoteListPage.tsx",
+    "frontend/src/pages/QuoteWorkflowPage.tsx",
+    "project_state.json"
+  ]
+}

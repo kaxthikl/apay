@@ -1,0 +1,74 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-09T16:28:38.154Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 2,
+    "items": [
+      {
+        "id": "REQ-7",
+        "summary": "Generate/complete the full APAY codebase in the workspace so the project is fully runnable and exportable (Download ZIP / Push to Git), using the existing Internet Computer architecture (Motoko single-actor backend + React frontend) rather than a Node.js/PostgreSQL stack.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/assets/generated/apay-logo.dim_512x256.png",
+          "frontend/public/assets/generated/apay-hero.dim_1600x600.png",
+          "frontend/src/pages/QuoteWorkflowPage.tsx",
+          "frontend/src/hooks/useSaveQuote.ts",
+          "frontend/src/components/apay/Header.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/public/assets/generated/apay-logo.dim_512x256.png",
+          "frontend/public/assets/generated/apay-hero.dim_1600x600.png",
+          "frontend/src/pages/QuoteWorkflowPage.tsx",
+          "frontend/src/hooks/useSaveQuote.ts"
+        ]
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Persist quotes in canister stable state in backend/main.mo so saved quotes survive canister upgrades; add backend/migration.mo only if required by the existing-state upgrade policy.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Make quote selection from the quote list load the correct quote by ID (not by UI table index) by returning and using stable quote identifiers end-to-end (backend list + frontend QuoteListPage navigation).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/QuoteListPage.tsx",
+          "frontend/src/hooks/useQuotes.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/QuoteListPage.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "build-template/README.md",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/public/assets/generated/apay-hero.dim_1600x600.png",
+    "frontend/public/assets/generated/apay-logo.dim_512x256.png",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useSaveQuote.ts",
+    "frontend/src/pages/QuoteListPage.tsx",
+    "frontend/src/pages/QuoteWorkflowPage.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

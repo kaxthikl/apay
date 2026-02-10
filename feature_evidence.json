@@ -1,0 +1,42 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-generate-complete-the-full-apay-codebase-in-the-workspace-so-the-project-is-fully-runnable-and-exportable-download-zip-push-to-git-using-the-existing-internet-computer-architecture-motoko-single-actor-backend-react-frontend-rather-than-a-node-js-postgresql-stack",
+      "featureTitle": "Generate/complete the full APAY codebase in the workspace so the project is fully runnable and exportable (Download ZIP / Push to Git), using the existing Internet Computer architecture (Motoko single-actor backend + React frontend) rather than a Node.js/PostgreSQL stack.",
+      "files": [
+        "frontend/src/hooks/useSaveQuote.ts",
+        "frontend/src/pages/QuoteWorkflowPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-make-quote-selection-from-the-quote-list-load-the-correct-quote-by-id-not-by-ui-table-index-by-returning-and-using-stable-quote-identifiers-end-to-end-backend-list-frontend-quotelistpage-navigation",
+      "featureTitle": "Make quote selection from the quote list load the correct quote by ID (not by UI table index) by returning and using stable quote identifiers end-to-end (backend list + frontend QuoteListPage navigation).",
+      "files": [
+        "frontend/src/pages/QuoteListPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

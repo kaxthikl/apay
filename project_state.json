@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Build a full working insurance web application named \"APAY\" that integrates all provided motor insurance APIs, using a Node.js backend, React.js frontend, and PostgreSQL database, intended to be deployable/hosted quickly.",
+  "architectural_notes": [
+    "Project name: APAY",
+    "Tech stack mandated: Backend Node.js, Frontend React.js, Database PostgreSQL",
+    "All provided APIs must be included; no omissions"
+  ],
+  "known_issues": [
+    "Workspace currently lacks the generated Node.js/React/PostgreSQL files (only backend/main.mo present), preventing ZIP export/Git push until full code is generated.",
+    "Prior attempt to generate the full APAY code failed with a build/AI error."
+  ],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- APAY wordmark logo, modern fintech-insurance style, dark ink on light background (apay-logo.dim_512x256.png)\n- Abstract motor insurance themed hero banner with car + shield motif, warm neutral palette (apay-hero.dim_1600x600.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-the-apay-application-shell-and-navigation-for-a-motor-insurance-quote-workflow-including-pages-sections-for-coverage-list-mandatory-flag-list-value-amount-add-on-covers-pa-cover-benefits-motorpolicy-premium-breakdown-tax-component-details-including-1-year-2-year-3-year-variants-and-pricing-response-metadata-endorsementno-quoteno-requesttime-responsetime",
+      "title": "Create the APAY application shell and navigation for a motor insurance quote workflow, including pages/sections for: Coverage list (mandatory flag, list value, amount), Add-on covers, PA cover benefits, MotorPolicy premium breakdown, Tax component details (including 1-year/2-year/3-year variants), and Pricing response metadata (EndorsementNo, QuoteNo, RequestTime, ResponseTime).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-frontend-data-fetching-and-state-management-using-react-query-to-call-the-backend-methods-for-each-dataset-and-provide-forms-tables-to-view-and-edit-the-full-set-of-fields-for-a-quote-including-motorpolicy-premium-breakdown-and-idv-fields",
+      "title": "Implement frontend data fetching and state management using React Query to call the backend methods for each dataset, and provide forms/tables to view and edit the full set of fields for a quote (including MotorPolicy premium breakdown and IDV fields).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-single-coherent-visual-theme-for-apay-colors-typography-spacing-and-component-styling-and-apply-it-consistently-across-all-pages-avoid-a-blue-purple-palette",
+      "title": "Add a single coherent visual theme for APAY (colors, typography, spacing, and component styling) and apply it consistently across all pages; avoid a blue/purple palette.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-required-static-brand-assets-for-apay-and-render-them-in-the-ui-e-g-header-logo-area-and-landing-quote-page-hero-stored-as-static-files-under-frontend-public-assets-generated-not-served-via-backend",
+      "title": "Generate required static brand assets for APAY and render them in the UI (e.g., header/logo area and landing/quote page hero), stored as static files under frontend/public/assets/generated (not served via backend).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-complete-the-full-apay-codebase-in-the-workspace-so-the-project-is-fully-runnable-and-exportable-download-zip-push-to-git-using-the-existing-internet-computer-architecture-motoko-single-actor-backend-react-frontend-rather-than-a-node-js-postgresql-stack",
+      "title": "Generate/complete the full APAY codebase in the workspace so the project is fully runnable and exportable (Download ZIP / Push to Git), using the existing Internet Computer architecture (Motoko single-actor backend + React frontend) rather than a Node.js/PostgreSQL stack.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-make-quote-selection-from-the-quote-list-load-the-correct-quote-by-id-not-by-ui-table-index-by-returning-and-using-stable-quote-identifiers-end-to-end-backend-list-frontend-quotelistpage-navigation",
+      "title": "Make quote selection from the quote list load the correct quote by ID (not by UI table index) by returning and using stable quote identifiers end-to-end (backend list + frontend QuoteListPage navigation).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create APAY insurance web app (full website) integrating all provided motor insurance APIs end-to-end",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implement Node.js backend exposing/consuming all listed MotorPolicy, Addon Covers, PA Cover Benefits, Tax Component Details, and Pricing Response APIs",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Implement React.js frontend UI for quoting/pricing and displaying MotorPolicy details, coverages/addons, taxes, and premiums",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Design and implement PostgreSQL schema to persist policy quotes/responses including coverages, addons, tax components, and pricing response metadata (QuoteNo/EndorsementNo/TraceID/etc.)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Provide deployment/hosting setup to get APAY running quickly (within ~1 hour target)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Implement Motoko backend types and storage so that every field the user listed is represented and persisted in canister stable state, including (at minimum): Coverage (CoverageName, CoverageID, IsMandatory, ListValue, Amount), LstAddonCovers (CoverageName, CoverageID, TypeofCover, rate), lstPACoverBenefits (including DerivedVehicleIDV, IncreasedIDV, DecreasedIDV), MotorPolicy (all listed premium/tax/IDV/metadata fields including TraceID and ServiceRequestID), LstTaxComponentDetails (TaxName, Rate, Amount, plus 2-year/3-year variants), and lstPricingResponse (EndorsementNo, QuoteNo, RequestTime, ResponseTime).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Expose backend methods that make each dataset available to the frontend (treating each dataset as an 'API' in the app), including methods to: create/save a quote payload (cover selections + motor policy details), retrieve a quote by identifier (QuoteNo or generated id), list saved quotes, and fetch reference lists for coverages/add-ons/PA/tax components.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Generate full APAY repository codebase in workspace (Node.js backend + React frontend + PostgreSQL) so it can be exported as a ZIP and/or pushed to Git",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Persist quotes in canister stable state in backend/main.mo so saved quotes survive canister upgrades; add backend/migration.mo only if required by the existing-state upgrade policy.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "APAY",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
